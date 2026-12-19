@@ -1,10 +1,22 @@
 package com.knowledgehub.user.domain.model;
 
-import com.knowledgehub.common.domain.BaseEntity;
-import com.knowledgehub.user.domain.event.*;
-import jakarta.persistence.*;
 import java.time.Instant;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import com.knowledgehub.common.domain.BaseEntity;
+import com.knowledgehub.user.domain.event.UserCreatedEvent;
+import com.knowledgehub.user.domain.event.UserDeactivatedEvent;
+import com.knowledgehub.user.domain.event.UserUpdatedEvent;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 /**
  * User Aggregate Root.
@@ -82,7 +94,7 @@ public class User extends BaseEntity {
                     "Admin cannot demote themselves");
         }
         this.role = newRole;
-        registerEvent(new UserUpdatedEvent(this));
+        registerEvent(UserUpdatedEvent.roleChange(this));
     }
 
     public void deactivate() {
@@ -103,7 +115,7 @@ public class User extends BaseEntity {
             throw new IllegalStateException("User is already active");
         }
         this.status = UserStatus.ACTIVE;
-        registerEvent(new UserUpdatedEvent(this));
+        registerEvent(UserUpdatedEvent.reactivation(this));
     }
 
     public void recordLogin() {

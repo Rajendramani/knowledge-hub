@@ -1,4 +1,5 @@
 package com.knowledgehub.common.exception;
+import org.springframework.http.HttpStatus;
 
 public class DuplicateResourceException extends BaseException {
     public DuplicateResourceException(String resource, String field, Object value) {

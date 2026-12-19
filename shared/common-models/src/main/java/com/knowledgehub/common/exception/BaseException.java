@@ -1,5 +1,7 @@
 package com.knowledgehub.common.exception;
 
+import org.springframework.http.HttpStatus;
+
 public abstract class BaseException extends RuntimeException {
     private final HttpStatus status;
     private final String errorCode;

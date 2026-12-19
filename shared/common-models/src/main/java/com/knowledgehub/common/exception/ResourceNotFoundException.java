@@ -1,4 +1,5 @@
 package com.knowledgehub.common.exception;
+import org.springframework.http.HttpStatus;
 
 public class ResourceNotFoundException extends BaseException {
     public ResourceNotFoundException(String resource, String field, Object value) {

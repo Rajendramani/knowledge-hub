@@ -1,12 +1,19 @@
-package com.knowledgehub.user.domain.repository;
+package com.knowledgehub.user.domain.model.repository;
 
-import com.knowledgehub.user.domain.model.*;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import java.util.*;
+
+import com.knowledgehub.user.domain.model.Email;
+import com.knowledgehub.user.domain.model.User;
+import com.knowledgehub.user.domain.model.UserRole;
+import com.knowledgehub.user.domain.model.UserStatus;
 
 public interface UserRepository extends JpaRepository<User, UUID> {
 

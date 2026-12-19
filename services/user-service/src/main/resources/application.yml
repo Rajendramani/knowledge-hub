@@ -27,6 +27,14 @@ spring:
         default_schema: user_service
     show-sql: true
     open-in-view: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/knowledge-hub
+          jwk-set-uri: http://localhost:8180/realms/knowledge-hub/protocol/openid-connect/certs
+          audiences:
+            - knowledge-hub-api
 
   flyway:
     enabled: true
