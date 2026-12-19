@@ -1,24 +1,39 @@
 package com.knowledgehub.user.application.usecase;
 
-import com.knowledgehub.user.application.dto.*;
-import com.knowledgehub.user.application.mapper.UserMapper;
-import com.knowledgehub.user.domain.model.*;
-import com.knowledgehub.user.domain.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import java.util.Map;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.*;
-import java.util.stream.Collectors;
+
+import com.knowledgehub.user.application.dto.CreateUserRequest;
+import com.knowledgehub.user.application.dto.UpdateUserRequest;
+import com.knowledgehub.user.application.dto.UserResponse;
+import com.knowledgehub.user.application.mapper.UserMapper;
+import com.knowledgehub.user.domain.model.Email;
+import com.knowledgehub.user.domain.model.FullName;
+import com.knowledgehub.user.domain.model.User;
+import com.knowledgehub.user.domain.model.UserRole;
+import com.knowledgehub.user.domain.model.UserStatus;
+import com.knowledgehub.user.domain.model.repository.UserRepository;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
 @Transactional(readOnly = true)
 public class UserApplicationService {
+
+        private static final Logger log = LoggerFactory.getLogger(UserApplicationService.class);
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
