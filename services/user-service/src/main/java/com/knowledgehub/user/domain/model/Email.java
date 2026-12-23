@@ -1,6 +1,7 @@
 package com.knowledgehub.user.domain.model;
 
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.util.regex.Pattern;
 
@@ -10,7 +11,7 @@ import java.util.regex.Pattern;
  * DDD Value Object: equality by value, not identity.
  */
 @Embeddable
-public record Email(String value) {
+public record Email(@Column(name = "email", nullable = false, length = 255)String value) {
 
 
     private static final Pattern EMAIL_PATTERN =
